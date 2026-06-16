@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Navalha & Co. — Barbearia · Demo Devan Shell Tech</title>
+<meta name="description" content="Demo de site de agendamento (barbearia / estética) — desenvolvida por Devan Shell Tech." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0e0e0f;--bg-2:#161617;--card:#1c1c1e;--line:rgba(255,255,255,.08);
+    --ink:#f4f1ea;--ink-2:#a09a8e;--ink-3:#6d685e;
+    --gold:#c8a24a;--gold-2:#e3c478;--red:#d4503e;
+    --disp:'Bebas Neue',Impact,sans-serif;--sans:'Outfit',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-weight:300;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(14,14,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nv{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{font-family:var(--disp);font-size:30px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+  .brand .s{color:var(--gold)}
+  .nlinks{display:flex;gap:30px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+  .nlinks a:hover{color:var(--gold)}
+  .book{background:var(--gold);color:#1a1408;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:12px 24px;border-radius:6px;cursor:pointer;transition:.25s;border:0;font-family:var(--sans)}
+  .book:hover{background:var(--gold-2)}
+
+  .hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1500&q=80') center/cover;filter:brightness(.34) grayscale(.3)}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,15,.92),transparent)}
+  .hero-in{position:relative;z-index:2;max-width:640px}
+  .hero .eye{font-size:13px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+  .hero .eye::before{content:'';width:46px;height:1px;background:var(--gold)}
+  .hero h1{font-family:var(--disp);font-size:clamp(64px,11vw,140px);line-height:.86;letter-spacing:.01em}
+  .hero h1 span{color:var(--gold);-webkit-text-stroke:1px var(--gold);color:transparent;display:block}
+  .hero p{font-size:18px;color:var(--ink-2);max-width:420px;margin:26px 0 34px}
+  .hbtns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:16px 32px;border-radius:6px;cursor:pointer;transition:.25s;font-family:var(--sans);border:1px solid var(--gold)}
+  .btn-g{background:var(--gold);color:#1a1408}.btn-g:hover{background:var(--gold-2)}
+  .btn-o{background:transparent;color:var(--gold)}.btn-o:hover{background:var(--gold);color:#1a1408}
+  .opn{position:absolute;right:0;bottom:40px;z-index:2;text-align:right}
+  .opn b{font-family:var(--disp);font-size:42px;color:var(--gold);display:block;line-height:1}
+  .opn span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+
+  .strip{display:flex;justify-content:space-around;flex-wrap:wrap;gap:24px;padding:30px 0;background:var(--gold);color:#1a1408}
+  .strip div{font-family:var(--disp);font-size:24px;letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+
+  .sec{padding:96px 0}
+  .sh{margin-bottom:48px}
+  .sh .eye{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .sh h2{font-family:var(--disp);font-size:clamp(42px,6vw,72px);line-height:.95;letter-spacing:.02em}
+  .sh.ctr{text-align:center}
+
+  /* services */
+  .svcs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .svc{display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;transition:.25s;cursor:pointer}
+  .svc:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .svc .ic{width:54px;height:54px;border-radius:10px;background:var(--bg-2);display:grid;place-items:center;flex-shrink:0;font-size:26px}
+  .svc .d{flex:1}
+  .svc h3{font-size:18px;font-weight:600}
+  .svc p{font-size:13px;color:var(--ink-2);margin-top:3px}
+  .svc .meta{text-align:right;flex-shrink:0}
+  .svc .pr{font-family:var(--disp);font-size:30px;color:var(--gold);line-height:1}
+  .svc .tm{font-size:12px;color:var(--ink-3);letter-spacing:.06em}
+
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .mb{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+  .mb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.85);transition:.4s}
+  .mb:hover img{filter:none;transform:scale(1.04)}
+  .mb .ov{position:absolute;inset:auto 0 0 0;padding:20px;background:linear-gradient(transparent,rgba(14,14,15,.95))}
+  .mb h3{font-family:var(--disp);font-size:26px;letter-spacing:.04em}
+  .mb span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
+  /* booking */
+  .booking{background:var(--bg-2)}
+  .bk{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:980px;margin:0 auto}
+  .bk-side{background:url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80') center/cover;position:relative;min-height:420px}
+  .bk-side::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(200,162,74,.2),rgba(14,14,15,.7))}
+  .bk-side .q{position:absolute;z-index:2;bottom:32px;left:32px;right:32px}
+  .bk-side .q b{font-family:var(--disp);font-size:34px;color:var(--gold);display:block;line-height:1}
+  .bk-side .q span{color:var(--ink-2);font-size:14px}
+  .bk-form{background:var(--card);padding:40px}
+  .bk-form .step{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .bk-form h3{font-family:var(--disp);font-size:34px;letter-spacing:.02em;margin-bottom:22px}
+  .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);display:block;margin:16px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);padding:10px 16px;border-radius:8px;cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--gold-2)}
+  .chip.on{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:500}
+  .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .summary{margin-top:22px;padding:16px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;font-size:14px;color:var(--ink-2);min-height:54px;display:flex;align-items:center;justify-content:space-between}
+  .summary b{color:var(--gold);font-family:var(--disp);font-size:24px}
+  .bk-form .btn-g{width:100%;border:0;margin-top:20px}
+
+  footer{background:var(--bg);border-top:1px solid var(--line);padding:60px 0 28px;text-align:center}
+  footer .brand{justify-content:center;font-size:38px;margin-bottom:12px}
+  footer .addr{color:var(--ink-2);font-size:14px;line-height:1.9}
+  footer .soc{display:flex;gap:18px;justify-content:center;margin:22px 0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .cpr{color:var(--ink-3);font-size:12px;border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
+
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(160%);background:var(--gold);color:#1a1408;padding:15px 28px;border-radius:8px;font-weight:600;font-size:14px;z-index:99;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:880px){
+    .nlinks{display:none}.svcs{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}
+    .bk{grid-template-columns:1fr}.bk-side{min-height:200px}.opn{display:none}
+  }
+  @media(max-width:760px){.dshell-back .dshell-txt{display:none}.dshell-back{padding:9px!important}}
+</style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nv">
+      <div class="nav-left" style="display:flex;align-items:center;gap:12px"><a href="/" class="dshell-back" title="Voltar ao Devan Shell Tech" aria-label="Voltar ao Devan Shell Tech" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:30px;border:1px solid currentColor;color:inherit;text-decoration:none;opacity:.6;flex-shrink:0;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1;white-space:nowrap"><span style="font-size:15px">←</span><span class="dshell-txt">&nbsp;Voltar ao Devan Shell Tech</span></a><div class="brand">NAVALHA<span class="s">&amp;</span>CO.</div></div>
+      <div class="nlinks"><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#agendar">Agendar</a><a href="#contato">Contato</a></div>
+      <button class="book" onclick="document.getElementById('agendar').scrollIntoView()">Agendar horário</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap hero-in">
+      <div class="eye">Barbearia · desde 2014</div>
+      <h1>Estilo<span>na régua</span></h1>
+      <p>Corte, barba e cuidado de verdade. Sem pressa, sem fila — só você, a cadeira e o resultado.</p>
+      <div class="hbtns">
+        <button class="btn btn-g" onclick="document.getElementById('agendar').scrollIntoView()">Agendar agora</button>
+        <button class="btn btn-o" onclick="document.getElementById('servicos').scrollIntoView()">Ver serviços</button>
+      </div>
+    </div>
+    <div class="wrap opn"><b>Ter–Sáb</b><span>9h às 20h · sem fila, só agendado</span></div>
+  </header>
+
+  <div class="strip">
+    <div>★ 4.9 NO GOOGLE</div><div>12.000+ CORTES/ANO</div><div>5 BARBEIROS</div><div>10 ANOS DE RUA</div>
+  </div>
+
+  <section class="sec wrap" id="servicos">
+    <div class="sh"><div class="eye">O que fazemos</div><h2>Serviços</h2></div>
+    <div class="svcs" id="svcs"></div>
+  </section>
+
+  <section class="sec wrap" id="equipe">
+    <div class="sh"><div class="eye">Quem te atende</div><h2>A equipe</h2></div>
+    <div class="team">
+      <div class="mb"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=500&q=80" alt="Barbeiro"><div class="ov"><h3>Rafa</h3><span>Fade & navalha</span></div></div>
+      <div class="mb"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Barbeiro"><div class="ov"><h3>Léo</h3><span>Barba & toalha quente</span></div></div>
+      <div class="mb"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Barbeiro"><div class="ov"><h3>Dimas</h3><span>Clássico & tesoura</span></div></div>
+      <div class="mb"><img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=500&q=80" alt="Barbeiro"><div class="ov"><h3>Theo</h3><span>Coloração & visagismo</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec booking" id="agendar">
+    <div class="wrap">
+      <div class="sh ctr"><div class="eye">Em 30 segundos</div><h2>Agende seu horário</h2></div>
+      <div class="bk">
+        <div class="bk-side"><div class="q"><b>"Melhor barbearia da região, disparado."</b><span>— Bruno M. · cliente desde 2019</span></div></div>
+        <div class="bk-form">
+          <div class="step">Passo único · sem cadastro</div>
+          <h3>Monte sua visita</h3>
+          <span class="lbl">1 · Serviço</span>
+          <div class="chips" id="c-svc"></div>
+          <span class="lbl">2 · Barbeiro</span>
+          <div class="chips" id="c-bar">
+            <div class="chip on" data-v="Sem preferência">Sem preferência</div>
+            <div class="chip" data-v="Rafa">Rafa</div><div class="chip" data-v="Léo">Léo</div>
+            <div class="chip" data-v="Dimas">Dimas</div><div class="chip" data-v="Theo">Theo</div>
+          </div>
+          <span class="lbl">3 · Horário (hoje)</span>
+          <div class="times chips" id="c-tm">
+            <div class="chip" data-v="09:30">09:30</div><div class="chip" data-v="11:00">11:00</div>
+            <div class="chip" data-v="13:30">13:30</div><div class="chip" data-v="15:00">15:00</div>
+            <div class="chip" data-v="16:30">16:30</div><div class="chip" data-v="18:00">18:00</div>
+            <div class="chip" data-v="19:00">19:00</div><div class="chip" data-v="19:30">19:30</div>
+          </div>
+          <div class="summary" id="sum"><span>Selecione serviço e horário</span><b id="sumv"></b></div>
+          <button class="btn btn-g" onclick="confirmar()">Confirmar agendamento</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="wrap">
+      <div class="brand">NAVALHA<span class="s">&amp;</span>CO.</div>
+      <div class="addr">Av. Paulista, 900 · São Paulo<br>Ter–Sáb · 9h às 20h · (11) 9 8888-0000</div>
+      <div class="soc"><a>Instagram</a><a>WhatsApp</a><a>Google Maps</a></div>
+      <div style="text-align:center;margin-bottom:16px"><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:1px solid currentColor;border-radius:30px;font:600 13px system-ui,-apple-system,sans-serif;letter-spacing:.04em;text-decoration:none;color:inherit;opacity:.7">↑ Voltar ao topo</a></div>
+      <div class="cpr">Demo fictícia · Desenvolvido por Devan Shell Tech · devanshelltech.com.br</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const services=[
+      {n:'Corte na máquina + tesoura',d:'Lavagem, corte e finalização',pr:'55',t:'45 min',i:'✂'},
+      {n:'Barba terapia',d:'Toalha quente, navalha e óleo',pr:'45',t:'30 min',i:'🪒'},
+      {n:'Combo corte + barba',d:'O pacote completo da casa',pr:'90',t:'1h10',i:'★'},
+      {n:'Pezinho / acabamento',d:'Manutenção entre cortes',pr:'25',t:'15 min',i:'⚡'},
+      {n:'Coloração / camuflagem',d:'Disfarce de grisalhos',pr:'70',t:'40 min',i:'🎨'},
+      {n:'Day off premium',d:'Corte + barba + hidratação',pr:'140',t:'1h30',i:'👑'},
+    ];
+    document.getElementById('svcs').innerHTML=services.map(s=>`
+      <div class="svc" onclick="pickSvc('${s.n}','${s.pr}')">
+        <div class="ic">${s.i}</div>
+        <div class="d"><h3>${s.n}</h3><p>${s.d}</p></div>
+        <div class="meta"><div class="pr">R$${s.pr}</div><div class="tm">${s.t}</div></div>
+      </div>`).join('');
+    document.getElementById('c-svc').innerHTML=services.map(s=>`<div class="chip" data-v="${s.n}" data-pr="${s.pr}">${s.n.split(' ')[0]==='Corte'?'Corte':s.n.length>18?s.n.slice(0,16)+'…':s.n}</div>`).join('');
+
+    const sel={svc:'',pr:'',bar:'Sem preferência',tm:''};
+    function group(id,key,withPr){
+      document.querySelectorAll('#'+id+' .chip').forEach(c=>c.onclick=()=>{
+        document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('on'));
+        c.classList.add('on');sel[key]=c.dataset.v;if(withPr)sel.pr=c.dataset.pr||'';upd();
+      });
+    }
+    group('c-svc','svc',true);group('c-bar','bar');group('c-tm','tm');
+    function pickSvc(n,pr){
+      document.querySelectorAll('#c-svc .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===n));
+      sel.svc=n;sel.pr=pr;upd();document.getElementById('agendar').scrollIntoView();
+    }
+    function upd(){
+      const s=document.getElementById('sum'),v=document.getElementById('sumv');
+      if(sel.svc&&sel.tm){s.querySelector('span').textContent=`${sel.svc} · ${sel.bar} · ${sel.tm}`;v.textContent='R$'+sel.pr;}
+      else{s.querySelector('span').textContent='Selecione serviço e horário';v.textContent='';}
+    }
+    function confirmar(){
+      if(!sel.svc||!sel.tm){toast('Escolha o serviço e o horário 🙂');return}
+      toast(`Agendado! ${sel.tm} · ${sel.bar} ✓`);
+    }
+    let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+  </script>
+</body>
+</html>
